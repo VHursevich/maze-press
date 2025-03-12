@@ -124,3 +124,41 @@ fn main() {
         process::exit(2);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn every_cell_reaches_start_through_adjacent_steps() {
+        for (w, h) in [(1, 1), (1, 20), (14, 1), (13, 19)] {
+            for seed in 0..15 {
+                let m = Maze::carve(w, h, seed).unwrap();
+                for i in 0..w * h {
+                    let mut cell = i;
+                    for _ in 0..w * h {
+                        if cell == 0 {
+                            break;
+                        }
+                        let p = m.parent[cell];
+                        assert_eq!((p % w).abs_diff(cell % w) + (p / w).abs_diff(cell / w), 1);
+                        cell = p;
+                    }
+                    assert_eq!(cell, 0);
+                }
+                assert_eq!(m.solution().last(), Some(&(w * h - 1)));
+            }
+        }
+    }
+    #[test]
+    fn solution_is_optional() {
+        let m = Maze::carve(5, 6, 18).unwrap();
+        assert!(!m.svg(false).contains("polyline"));
+        assert!(m.svg(true).contains("polyline"));
+        assert_eq!(m.svg(true), Maze::carve(5, 6, 18).unwrap().svg(true));
+    }
+    #[test]
+    fn allocation_is_bounded() {
+        assert!(Maze::carve(0, 8, 2).is_err());
+        assert!(Maze::carve(8, usize::MAX, 0).is_err());
+    }
+}
