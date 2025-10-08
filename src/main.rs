@@ -80,8 +80,8 @@ impl Maze {
         }
         let mut svg = format!(
             r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {} {}">
-<rect width="100%" height="100%" rx="14" fill="#121c31"/>
-<path stroke="#98b9ec" stroke-width="2" fill="none" d="{walls}"/>"##,
+<rect width="100%" height="100%" fill="white"/>
+<path stroke="#171717" stroke-width="2" fill="none" d="{walls}"/>"##,
             w + 40,
             h + 40
         );
@@ -93,12 +93,12 @@ impl Maze {
                 .collect::<Vec<_>>()
                 .join(" ");
             svg += &format!(
-                r##"<polyline points="{points}" fill="none" stroke="#ffb665" stroke-width="5" stroke-linejoin="round"/>"##
+                r##"<polyline points="{points}" fill="none" stroke="#b62927" stroke-width="3" stroke-dasharray="5 3" stroke-linejoin="round"/>"##
             );
         }
         svg += &format!(
-            r##"<circle cx="30" cy="30" r="7" fill="#61f7cc"/><circle cx="{}" cy="{}" r="7" fill="#ff6379"/></svg>"##,
-            w + 10,
+            r##"<circle cx="30" cy="30" r="7" fill="black"/><rect x="{}" y="{}" width="12" height="12" fill="black"/></svg>"##,
+            w + 4,
             h + 10
         );
         svg

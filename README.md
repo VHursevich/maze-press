@@ -1,18 +1,18 @@
 # Maze Press
 
-Generate a maze for paper, then print the answer key from the same seed.
+Print the puzzle first. Keep the [answer key](print.svg) on a separate sheet.
 
-![A blue maze with an amber solution from the green dot to the red dot](print.svg)
+![Unsolved sample maze, 24 columns by 9 rows](puzzle.svg)
 
 ## Make a pair
 
 ```sh
-cargo run --release -- 42 17 42 > puzzle.svg
-cargo run --release -- 42 17 42 --solve > answer.svg
+cargo run --release -- 24 9 42 > puzzle.svg
+cargo run --release -- 24 9 42 --solve > answer.svg
 cargo test
 ```
 
-Open either file in a browser. Start at the mint dot and finish at the coral dot. Set the first two arguments to the column and row counts (1–300), then choose an unsigned 64-bit seed. Change just the seed for another layout.
+The only dependency is the Rust standard library (edition 2021). Open either file in a browser. Start at the circle and finish at the square. Set the first two arguments to the column and row counts (1–300), then choose an unsigned 64-bit seed. Change just the seed for another layout.
 
 ## Why one solution?
 
