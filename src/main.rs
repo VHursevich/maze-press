@@ -99,7 +99,7 @@ impl Maze {
         svg += &format!(
             r##"<circle cx="30" cy="30" r="7" fill="black"/><rect x="{}" y="{}" width="12" height="12" fill="black"/></svg>"##,
             w + 4,
-            h + 10
+            h + 4
         );
         svg
     }
@@ -161,4 +161,10 @@ mod tests {
         assert!(Maze::carve(0, 8, 2).is_err());
         assert!(Maze::carve(8, usize::MAX, 0).is_err());
     }
+}
+
+#[test]
+fn finish_marker_is_centered_in_last_cell() {
+    let image = Maze::carve(4, 3, 0).unwrap().svg(false);
+    assert!(image.contains(r#"<rect x="84" y="64" width="12" height="12""#));
 }
