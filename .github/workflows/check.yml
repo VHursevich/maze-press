@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cargo test && cargo run --quiet -- 24 9 42 | cmp puzzle.svg - && cargo run --quiet -- 24 9 42 --solve | cmp print.svg -
+      - run: cargo test --locked && cargo run --quiet -- 24 9 42 | cmp puzzle.svg - && cargo run --quiet -- 24 9 42 --solve | cmp print.svg -

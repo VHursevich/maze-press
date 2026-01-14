@@ -1,3 +1,4 @@
+mod book;
 mod maze;
 use maze::Maze;
 use std::{
@@ -6,7 +7,7 @@ use std::{
     process,
 };
 
-const USAGE: &str = "maze-press WIDTH HEIGHT SEED [--frontier] [--solve | --stats]";
+const USAGE: &str = "maze-press WIDTH HEIGHT SEED [--frontier] [--solve | --stats | --book COUNT]";
 #[derive(Clone, Copy)]
 struct Design {
     width: usize,
@@ -46,12 +47,24 @@ fn run() -> Result<String, &'static str> {
         frontier: false,
     };
     let mut mode = None;
+    let mut count = 0;
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--frontier" if !design.frontier => design.frontier = true,
             "--stats" | "--solve" if mode.is_none() => mode = Some(arg),
+            "--book" if mode.is_none() => {
+                count = args
+                    .next()
+                    .ok_or(USAGE)?
+                    .parse()
+                    .map_err(|_| "invalid book size")?;
+                mode = Some(arg);
+            }
             _ => return Err(USAGE),
         }
+    }
+    if mode.as_deref() == Some("--book") {
+        return book::render(design, count);
     }
     let maze = design.draw()?;
     if mode.as_deref() == Some("--stats") {

@@ -2,4 +2,4 @@
 name = "maze-press"
 version = "0.1.0"
 edition = "2021"
-description = "Seeded rectangular maze engraver with an optional solution"
+description = "Seeded maze booklets for print and keyboard play"
