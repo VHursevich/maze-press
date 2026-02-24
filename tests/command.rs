@@ -11,7 +11,7 @@ fn run(args: &[&str]) -> std::process::Output {
 fn booklet_matches_the_print_sample() {
     let output = run(&["14", "16", "999", "--frontier", "--book", "4"]);
     assert!(output.status.success());
-    assert_eq!(output.stdout, include_bytes!("../examples/club-night.html"));
+    assert_eq!(output.stdout, include_bytes!("../docs/index.html"));
 }
 #[test]
 fn compare_methods() {

@@ -6,7 +6,7 @@ How many times do you have to choose a direction on the way from the dot to the 
 
 ## Bring four mazes to the table
 
-Save [club-night.html](examples/club-night.html) and open it locally, or make a fresh booklet with Rust.
+[Play the four-sheet booklet](https://vhursevich.github.io/maze-press/), save [the standalone HTML](docs/index.html) for later or make a fresh booklet with Rust.
 
 ```sh
 cargo run --release --locked -- 14 16 999 --frontier --book 4 > club-night.html
